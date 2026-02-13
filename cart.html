@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Panier</title>
+<style>
+body{
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+}
+
+.item{
+    background:#020617;
+    margin:15px auto;
+    padding:15px;
+    width:300px;
+    border-radius:10px;
+}
+
+.total{
+    font-size:22px;
+    margin-top:20px;
+    color:#22c55e;
+}
+
+button{
+    background:#22c55e;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+button:hover{
+    background:#16a34a;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Votre panier</h1>
+
+<div id="cartItems"></div>
+<div class="total" id="total"></div>
+
+<button onclick="checkout()">Valider la commande</button>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let container = document.getElementById("cartItems");
+let total = 0;
+
+cart.forEach(item=>{
+    container.innerHTML += `<div class="item">${item.name} - ${item.price}€</div>`;
+    total += item.price;
+});
+
+document.getElementById("total").innerText = "Total : "+total+"€";
+
+function checkout(){
+    alert("Démo : aucune transaction réelle n'est effectuée.");
+    localStorage.removeItem("cart");
+    window.location="index.html";
+}
+</script>
+
+</body>
+</html>

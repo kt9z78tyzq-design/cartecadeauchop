@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>YouGift Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    background:#020617;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#22c55e;
+}
+
+nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+}
+
+.hero{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    padding:40px;
+}
+
+.card{
+    background:#020617;
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+    transition:0.2s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.price{
+    color:#22c55e;
+    font-size:20px;
+    margin:10px 0;
+}
+
+button{
+    background:#22c55e;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#16a34a;
+}
+
+.cart{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#22c55e;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:#020617;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">YouGift</div>
+<nav>
+<a href="#">Accueil</a>
+<a href="cart.html">Panier</a>
+</nav>
+</header>
+
+<div class="cart" onclick="window.location='cart.html'">
+🛒 Panier (<span id="count">0</span>)
+</div>
+
+<section class="hero">
+<h1>Cartes cadeaux numériques</h1>
+<p>Site de démonstration — aucun achat réel possible</p>
+</section>
+
+<section class="products">
+
+<div class="card">
+<h2>Carte Gaming 10€</h2>
+<p class="price">10€</p>
+<button onclick="addToCart('Carte Gaming 10€',10)">Ajouter au panier</button>
+</div>
+
+<div class="card">
+<h2>Carte Streaming 25€</h2>
+<p class="price">25€</p>
+<button onclick="addToCart('Carte Streaming 25€',25)">Ajouter au panier</button>
+</div>
+
+<div class="card">
+<h2>Carte Premium 50€</h2>
+<p class="price">50€</p>
+<button onclick="addToCart('Carte Premium 50€',50)">Ajouter au panier</button>
+</div>
+
+<div class="card">
+<h2>Carte Gold 100€</h2>
+<p class="price">100€</p>
+<button onclick="addToCart('Carte Gold 100€',100)">Ajouter au panier</button>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 YouGift Demo - Site fictif</p>
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name,price){
+    cart.push({name,price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCount();
+    alert("Produit ajouté au panier !");
+}
+
+function updateCount(){
+    document.getElementById("count").innerText = cart.length;
+}
+
+updateCount();
+</script>
+
+</body>
+</html>
